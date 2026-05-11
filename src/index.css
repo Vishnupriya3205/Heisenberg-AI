@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Breaking Bad Theme - Desert & Chemical Lab */
+    --background: 20 12% 8%;
+    --foreground: 120 100% 95%;
+
+    --card: 20 15% 12%;
+    --card-foreground: 120 100% 95%;
+
+    --popover: 20 18% 10%;
+    --popover-foreground: 120 100% 95%;
+
+    /* Chemical Green - Primary */
+    --primary: 140 100% 50%;
+    --primary-foreground: 20 12% 8%;
+    --primary-glow: 140 100% 60%;
+
+    /* Desert Yellow - Secondary */
+    --secondary: 45 95% 62%;
+    --secondary-foreground: 20 12% 8%;
+
+    /* Muted - Dark terminal */
+    --muted: 20 15% 15%;
+    --muted-foreground: 120 30% 60%;
+
+    /* Accent - Orange RV */
+    --accent: 25 90% 55%;
+    --accent-foreground: 20 12% 8%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 120 100% 95%;
+
+    --border: 120 40% 20%;
+    --input: 20 15% 15%;
+    --ring: 140 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(140 100% 50%), hsl(140 100% 60%));
+    --gradient-desert: linear-gradient(180deg, hsl(45 95% 62%), hsl(35 90% 50%));
+    --gradient-smoke: linear-gradient(180deg, transparent, hsla(120 40% 20% / 0.3));
+
+    /* Shadows with glow */
+    --shadow-glow: 0 0 30px hsla(140 100% 50% / 0.4);
+    --shadow-intense: 0 0 50px hsla(140 100% 50% / 0.6);
+    --shadow-terminal: 0 4px 20px hsla(140 100% 50% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsla(140 100% 50% / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsla(45 95% 62% / 0.03) 0%, transparent 50%);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .box-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .box-glow-intense {
+    box-shadow: var(--shadow-intense);
+  }
+
+  .glass-effect {
+    background: hsla(20 15% 12% / 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(120 40% 20% / 0.5);
+  }
+
+  .terminal-text {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes smoke-float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-20px) translateX(10px); opacity: 0.6; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes chemical-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+  }
+
+  .animate-smoke {
+    animation: smoke-float 8s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-chemical {
+    animation: chemical-float 15s linear infinite;
+  }
+}
